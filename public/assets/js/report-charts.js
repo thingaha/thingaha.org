@@ -85,6 +85,32 @@
     if (!canvas) return null;
     describe(canvas, cfg.title, cfg.labels, cfg.data, cfg.unit);
     var total = sum(cfg.data);
+    var plugins = [];
+    if (cfg.showValues) {
+      plugins.push({
+        id: 'shareLabels',
+        afterDatasetsDraw: function (chart) {
+          var ctx = chart.ctx;
+          var meta = chart.getDatasetMeta(0);
+          ctx.save();
+          ctx.font = '700 12px "Lato", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          meta.data.forEach(function (arc, i) {
+            var val = cfg.data[i];
+            if (!val) return;
+            var pos = arc.tooltipPosition();
+            var text = val + ' (' + percent(val, total) + ')';
+            var w = ctx.measureText(text).width + 10;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+            ctx.fillRect(pos.x - w / 2, pos.y - 10, w, 20);
+            ctx.fillStyle = '#321313';
+            ctx.fillText(text, pos.x, pos.y);
+          });
+          ctx.restore();
+        }
+      });
+    }
     return new Chart(canvas, {
       type: cfg.type || 'doughnut',
       data: {
@@ -111,7 +137,8 @@
             }
           }
         }
-      }
+      },
+      plugins: plugins
     });
   }
 
@@ -121,6 +148,26 @@
     if (!canvas) return null;
     describe(canvas, cfg.title, cfg.labels, cfg.data, cfg.unit || 'students');
     var colors = Array.isArray(cfg.colors) ? cfg.colors : cfg.labels.map(function () { return cfg.colors; });
+    var plugins = [];
+    if (cfg.showValues) {
+      plugins.push({
+        id: 'barValueLabels',
+        afterDatasetsDraw: function (chart) {
+          var ctx = chart.ctx;
+          var meta = chart.getDatasetMeta(0);
+          ctx.save();
+          ctx.font = '700 11px "Lato", sans-serif';
+          ctx.fillStyle = '#321313';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          meta.data.forEach(function (bar, i) {
+            var label = (cfg.valueLabels && cfg.valueLabels[i]) ? cfg.valueLabels[i] : String(cfg.data[i]);
+            ctx.fillText(label, bar.x + 6, bar.y);
+          });
+          ctx.restore();
+        }
+      });
+    }
     return new Chart(canvas, {
       type: 'bar',
       data: {
@@ -137,13 +184,16 @@
         indexAxis: cfg.vertical ? 'x' : 'y',
         responsive: true,
         maintainAspectRatio: false,
+        layout: cfg.showValues ? { padding: { right: cfg.rightPadding || 95 } } : {},
         plugins: {
           legend: { display: false },
           tooltip: {
             callbacks: {
               label: function (c) {
+                var suffix = cfg.tooltipSuffix || '';
                 var extra = cfg.percentages ? ' (' + cfg.percentages[c.dataIndex] + ')' : '';
-                return ' ' + (cfg.seriesLabel || 'Students') + ': ' + c.raw + extra;
+                if (cfg.counts) extra = ' (' + cfg.counts[c.dataIndex] + ')';
+                return ' ' + (cfg.seriesLabel || 'Students') + ': ' + c.raw + suffix + extra;
               }
             }
           }
@@ -162,7 +212,8 @@
           };
           return cfg.vertical ? { x: category, y: value } : { x: value, y: category };
         })()
-      }
+      },
+      plugins: plugins
     });
   }
 
@@ -218,12 +269,96 @@
     });
   }
 
+  /* Grouped bars (vertical or horizontal) with exact value labels on every bar. */
+  function groupedBars(canvasId, cfg) {
+    var canvas = el(canvasId);
+    if (!canvas) return null;
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', cfg.title);
+    var horiz = !!cfg.horizontal;
+    var valuePlugin = {
+      id: 'groupedBarLabels',
+      afterDatasetsDraw: function (chart) {
+        var ctx = chart.ctx;
+        ctx.save();
+        ctx.font = horiz ? '700 10px "Lato", sans-serif' : '700 12px "Lato", sans-serif';
+        ctx.fillStyle = '#321313';
+        ctx.textAlign = horiz ? 'left' : 'center';
+        ctx.textBaseline = horiz ? 'middle' : 'bottom';
+        chart.data.datasets.forEach(function (ds, di) {
+          var meta = chart.getDatasetMeta(di);
+          if (meta.hidden) return;
+          meta.data.forEach(function (bar, i) {
+            if (cfg.hideZero && !ds.data[i]) return;
+            if (horiz) {
+              ctx.fillText(String(ds.data[i]), bar.x + 5, bar.y);
+            } else {
+              ctx.fillText(String(ds.data[i]), bar.x, bar.y - 3);
+            }
+          });
+        });
+        ctx.restore();
+      }
+    };
+    var valueScale = {
+      beginAtZero: true,
+      suggestedMax: cfg.max,
+      ticks: { precision: 0 },
+      title: { display: true, text: 'Students' }
+    };
+    var categoryScale = {
+      grid: { display: false },
+      ticks: { autoSkip: false }
+    };
+    return new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels: cfg.labels,
+        datasets: cfg.datasets.map(function (ds) {
+          return {
+            label: ds.label,
+            data: ds.data,
+            backgroundColor: ds.color,
+            borderRadius: horiz ? 4 : 6,
+            maxBarThickness: horiz ? 13 : 42,
+            categoryPercentage: horiz ? 0.78 : 0.8,
+            barPercentage: 0.9
+          };
+        })
+      },
+      options: {
+        indexAxis: horiz ? 'y' : 'x',
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: horiz ? { right: 32 } : { top: 22 } },
+        plugins: {
+          legend: { position: 'bottom' },
+          tooltip: {
+            callbacks: {
+              title: function (items) {
+                if (!items.length) return '';
+                var lbl = cfg.labels[items[0].dataIndex];
+                return Array.isArray(lbl) ? lbl.join(' ') : lbl;
+              },
+              label: function (c) {
+                return ' ' + c.dataset.label + ': ' + formatNumber(c.raw) + ' students';
+              }
+            }
+          }
+        },
+        scales: horiz ? { x: valueScale, y: categoryScale } : { x: categoryScale, y: valueScale }
+      },
+      plugins: [valuePlugin]
+    });
+  }
+
   global.ThingahaCharts = {
     palette: PALETTE,
     percent: percent,
     share: share,
     bars: bars,
     budget: budget,
-    legend: legend
+    legend: legend,
+    groupedBars: groupedBars
   };
 })(window);
