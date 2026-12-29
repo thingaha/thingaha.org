@@ -158,20 +158,11 @@
           ctx.save();
           ctx.font = '700 11px "Lato", sans-serif';
           ctx.fillStyle = '#321313';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
           meta.data.forEach(function (bar, i) {
-            var suffix = cfg.valueSuffix || '';
-            var label = cfg.data[i] + suffix;
-            if (cfg.valueLabels && cfg.valueLabels[i]) label = cfg.valueLabels[i];
-            else if (cfg.counts && cfg.counts[i]) label += ' (' + cfg.counts[i] + ')';
-            if (cfg.vertical) {
-              ctx.textAlign = 'center';
-              ctx.textBaseline = 'bottom';
-              ctx.fillText(label, bar.x, bar.y - 4);
-            } else {
-              ctx.textAlign = 'left';
-              ctx.textBaseline = 'middle';
-              ctx.fillText(label, bar.x + 6, bar.y);
-            }
+            var label = (cfg.valueLabels && cfg.valueLabels[i]) ? cfg.valueLabels[i] : String(cfg.data[i]);
+            ctx.fillText(label, bar.x + 6, bar.y);
           });
           ctx.restore();
         }
@@ -193,13 +184,13 @@
         indexAxis: cfg.vertical ? 'x' : 'y',
         responsive: true,
         maintainAspectRatio: false,
-        layout: cfg.showValues ? { padding: cfg.vertical ? { top: 20 } : { right: cfg.rightPadding || 95 } } : {},
+        layout: cfg.showValues ? { padding: { right: cfg.rightPadding || 95 } } : {},
         plugins: {
           legend: { display: false },
           tooltip: {
             callbacks: {
               label: function (c) {
-                var suffix = cfg.tooltipSuffix || cfg.valueSuffix || '';
+                var suffix = cfg.tooltipSuffix || '';
                 var extra = cfg.percentages ? ' (' + cfg.percentages[c.dataIndex] + ')' : '';
                 if (cfg.counts) extra = ' (' + cfg.counts[c.dataIndex] + ')';
                 return ' ' + (cfg.seriesLabel || 'Students') + ': ' + c.raw + suffix + extra;
@@ -208,16 +199,10 @@
           }
         },
         scales: (function () {
-          var valueTicks = { stepSize: cfg.step || 1 };
-          if (cfg.valueSuffix) {
-            valueTicks.callback = function (v) { return v + cfg.valueSuffix; };
-          } else {
-            valueTicks.precision = 0;
-          }
           var value = {
             beginAtZero: true,
             suggestedMax: cfg.max,
-            ticks: valueTicks,
+            ticks: { stepSize: cfg.step || 1, precision: 0 },
             title: { display: !!cfg.valueAxisLabel, text: cfg.valueAxisLabel }
           };
           var category = {
@@ -291,13 +276,12 @@
     canvas.setAttribute('role', 'img');
     canvas.setAttribute('aria-label', cfg.title);
     var horiz = !!cfg.horizontal;
-    var labelFont = (cfg.compactLabels || horiz) ? '700 10px "Lato", sans-serif' : '700 12px "Lato", sans-serif';
     var valuePlugin = {
       id: 'groupedBarLabels',
       afterDatasetsDraw: function (chart) {
         var ctx = chart.ctx;
         ctx.save();
-        ctx.font = labelFont;
+        ctx.font = horiz ? '700 10px "Lato", sans-serif' : '700 12px "Lato", sans-serif';
         ctx.fillStyle = '#321313';
         ctx.textAlign = horiz ? 'left' : 'center';
         ctx.textBaseline = horiz ? 'middle' : 'bottom';
@@ -320,16 +304,12 @@
       beginAtZero: true,
       suggestedMax: cfg.max,
       ticks: { precision: 0 },
-      title: { display: true, text: cfg.yLabel || 'Students' }
+      title: { display: true, text: 'Students' }
     };
     var categoryScale = {
       grid: { display: false },
       ticks: { autoSkip: false }
     };
-    if (!horiz && cfg.compactLabels) {
-      categoryScale.ticks.maxRotation = 40;
-      categoryScale.ticks.minRotation = 30;
-    }
     return new Chart(canvas, {
       type: 'bar',
       data: {
@@ -339,9 +319,9 @@
             label: ds.label,
             data: ds.data,
             backgroundColor: ds.color,
-            borderRadius: (cfg.compactLabels || horiz) ? 4 : 6,
-            maxBarThickness: horiz ? 13 : (cfg.compactLabels ? 18 : 42),
-            categoryPercentage: horiz ? 0.78 : (cfg.compactLabels ? 0.82 : 0.8),
+            borderRadius: horiz ? 4 : 6,
+            maxBarThickness: horiz ? 13 : 42,
+            categoryPercentage: horiz ? 0.78 : 0.8,
             barPercentage: 0.9
           };
         })

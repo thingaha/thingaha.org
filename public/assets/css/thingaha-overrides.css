@@ -713,6 +713,25 @@ ul.timeline>li.draw:before {
 
 .report-toc a:hover { border-color: var(--th-heading); }
 
+@media (min-width: 992px) {
+  .report-toc--2rows {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.55rem;
+    max-width: 1040px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .report-toc--2rows a {
+    width: 100%;
+    justify-content: center;
+    padding: 0.4rem 0.55rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+}
+
 .report-section { padding: 1.25rem 0; scroll-margin-top: 5.5rem; }
 .report-container { max-width: 980px; }
 
@@ -935,7 +954,7 @@ ul.timeline>li.draw:before {
 .report-table tfoot th,
 .report-table tfoot td { font-weight: 700; background: var(--th-gold-soft); border-bottom: 0; }
 
-/* Progression pipeline tables & completion highlight */
+/* Completion highlight badge */
 .pipeline-summary {
   display: flex;
   flex-wrap: wrap;
