@@ -867,6 +867,7 @@ ul.timeline>li.draw:before {
 }
 
 .chart-box--wide { max-width: 100%; aspect-ratio: auto; height: 320px; }
+.chart-box--medium { max-width: 100%; aspect-ratio: auto; height: 300px; }
 .chart-box--short { max-width: 100%; aspect-ratio: auto; height: 240px; }
 
 .chart-figure figcaption {
@@ -933,6 +934,306 @@ ul.timeline>li.draw:before {
 .report-table thead th { background: var(--th-surface-2); font-size: 0.85rem; }
 .report-table tfoot th,
 .report-table tfoot td { font-weight: 700; background: var(--th-gold-soft); border-bottom: 0; }
+
+/* Progression pipeline tables & completion highlight */
+.pipeline-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.pipeline-summary .report-lead {
+  margin: 0;
+  text-align: left;
+  flex: 1 1 18rem;
+  max-width: 32rem;
+}
+
+.pipeline-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 0 0 auto;
+}
+
+.pipeline-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: conic-gradient(#37b3d8 0 67%, #b8f16c 67% 100%);
+}
+
+.pipeline-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0.6rem;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.pipeline-ring span {
+  position: relative;
+  z-index: 1;
+  font-family: var(--th-font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--th-blue-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.pipeline-badge-label {
+  font-family: var(--th-font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--th-heading);
+}
+
+@media (max-width: 575.98px) {
+  .pipeline-summary .report-lead { text-align: center; }
+}
+
+/* Teacher, TA & student voice cards (report pages) */
+.feedback-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .feedback-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.teacher-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.35rem;
+  background: var(--th-surface);
+  border: 1px solid var(--th-border);
+  border-top: 4px solid var(--card-accent, var(--th-gold));
+  border-radius: var(--th-radius);
+}
+
+.teacher-card--gold { --card-accent: var(--th-gold); }
+.teacher-card--sky { --card-accent: #3EB8F4; }
+.teacher-card--green { --card-accent: #57c87b; }
+.teacher-card--purple { --card-accent: #a682ff; }
+.teacher-card--navy { --card-accent: var(--th-navy); }
+.teacher-card--rose { --card-accent: #f07178; }
+
+.teacher-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.teacher-head--stack {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.teacher-card h4 {
+  font-family: var(--th-font-heading);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--th-heading);
+  margin: 0;
+}
+
+.teacher-tag {
+  display: inline-block;
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--th-border);
+  color: var(--th-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.quote-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quote-list li {
+  margin: 0;
+  padding: 0.55rem 0.8rem;
+  background: #fff;
+  border-left: 3px solid var(--card-accent, var(--th-gold));
+  border-radius: 0 var(--th-radius-sm) var(--th-radius-sm) 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--th-ink);
+}
+
+.quote-list li.quote-mm {
+  font-size: 0.88rem;
+  line-height: 1.8;
+}
+
+.ta-strengths {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: ta-step;
+}
+
+.ta-strengths li {
+  counter-increment: ta-step;
+  position: relative;
+  padding-left: 2.2rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--th-ink);
+}
+
+.ta-strengths li::before {
+  content: counter(ta-step);
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  background: var(--card-accent, var(--th-gold));
+  color: #fff;
+  font-family: var(--th-font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.ta-strengths strong {
+  display: block;
+  color: var(--th-heading);
+  margin-bottom: 0.1rem;
+}
+
+/* Message of Gratitude — clean editorial testimonial wall */
+.gratitude-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-bottom: 1.75rem;
+}
+
+.gratitude-tab {
+  padding: 0.42rem 0.95rem;
+  border: 1px solid var(--th-border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--th-muted);
+  font-family: var(--th-font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.gratitude-tab:hover {
+  border-color: var(--th-heading);
+  color: var(--th-heading);
+}
+
+.gratitude-tab.is-active {
+  background: var(--th-heading);
+  border-color: var(--th-heading);
+  color: #fff;
+}
+
+.gratitude-tab:focus-visible {
+  outline: 2px solid var(--th-gold);
+  outline-offset: 2px;
+}
+
+.gratitude-masonry {
+  column-count: 1;
+  column-gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .gratitude-masonry { column-count: 2; }
+}
+
+.gratitude-note {
+  break-inside: avoid;
+  position: relative;
+  margin: 0 0 1.25rem;
+  padding: 1.35rem 1.45rem 1.15rem;
+  background: #fff;
+  border: 1px solid #e6e9f0;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 10px rgba(50, 19, 19, 0.04);
+}
+
+.gratitude-note.is-hidden {
+  display: none;
+}
+
+.gratitude-note--featured {
+  background: linear-gradient(135deg, #fffdf5 0%, #fff 65%);
+  border-color: #e8dca6;
+  border-left: 4px solid var(--th-gold);
+}
+
+.gratitude-note::before {
+  content: "\201C";
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.5rem;
+  line-height: 0.8;
+  color: rgba(214, 177, 11, 0.45);
+  margin-bottom: 0.35rem;
+}
+
+.gratitude-note p {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.7;
+  color: #2f2622;
+}
+
+.gratitude-note[lang="my"] p {
+  font-size: 0.89rem;
+  line-height: 1.9;
+}
+
+.gratitude-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.95rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid #f0f2f6;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--th-muted);
+}
+
+.gratitude-meta span {
+  color: var(--th-gold-text);
+}
 
 
 

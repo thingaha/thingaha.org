@@ -46,24 +46,11 @@
     <!-- Page intro -->
     <section class="report-hero" aria-labelledby="page-title">
       <div class="container">
-        <p class="report-eyebrow">GED Support Program &middot; In progress</p>
         <h1 id="page-title">GED Sixth Batch</h1>
         <p class="report-period">
           June &ndash; December 2026
           <small>13 June to 13 December</small>
         </p>
-        <nav aria-label="On this page">
-          <ul class="report-toc">
-            <li><a href="#enrolment">Enrolment</a></li>
-            <li><a href="#gender">Gender</a></li>
-            <li><a href="#age">Age</a></li>
-            <li><a href="#education">Education</a></li>
-            <!-- <li><a href="#dropout">Drop-out reasons</a></li> -->
-            <li><a href="#budget">Budget</a></li>
-            <!-- <li><a href="#feedback">Feedback</a></li> -->
-            <!-- <li><a href="#difficulties">Challenges</a></li> -->
-          </ul>
-        </nav>
       </div>
     </section>
 
@@ -272,6 +259,100 @@
       </div>
     </section>
 
+    <!-- Gender vs. Retention -->
+    <section class="report-section" id="gender-retention" aria-labelledby="gender-retention-title">
+      <div class="container report-container">
+        <div class="report-card">
+          <h2 id="gender-retention-title">Gender vs. Retention</h2>
+          <div class="pipeline-summary">
+            <p class="report-lead"><strong>Persistence</strong> rates are nearly identical between females (66.7%) and males (68.4%).</p>
+            <div class="pipeline-badge" aria-label="67% complete overall">
+              <div class="pipeline-ring" aria-hidden="true"><span>67%</span></div>
+              <span class="pipeline-badge-label">Complete</span>
+            </div>
+          </div>
+
+          <div class="chart-grid chart-grid--2 align-items-center">
+            <figure class="chart-figure">
+              <h3>Program progression pipeline</h3>
+              <div class="chart-box chart-box--medium"><canvas id="gender-retention-bars"></canvas></div>
+              <figcaption>Total: 199 Applicants &rarr; 52 Accepted &rarr; 35 Complete.</figcaption>
+            </figure>
+            <figure class="chart-figure">
+              <h3>Overall completion (52 accepted)</h3>
+              <div class="chart-box"><canvas id="gender-completion-donut"></canvas></div>
+              <ul class="data-legend" id="gender-completion-legend"></ul>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Younger Participants Show Higher Persistence -->
+    <section class="report-section" id="age-persistence" aria-labelledby="age-persistence-title">
+      <div class="container report-container">
+        <div class="report-card">
+          <h2 id="age-persistence-title">Younger Participants Show Higher Persistence</h2>
+          <p class="report-lead">Participants under 18 have a slightly lower acceptance rate (27.1%) but the highest persistence rate (76.9%).</p>
+
+          <figure class="chart-figure">
+            <div class="chart-box chart-box--wide" style="height: 360px;"><canvas id="age-persistence-bars"></canvas></div>
+            <figcaption>Program progression by age bracket (Total: 199 Applicants &rarr; 52 Accepted &rarr; 35 Complete).</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Regional Impact -->
+    <section class="report-section" id="regional-impact" aria-labelledby="regional-impact-title">
+      <div class="container report-container">
+        <div class="report-card">
+          <h2 id="regional-impact-title">Regional Impact</h2>
+          <p class="report-lead">Sagaing has the highest number of accepted participants (11), with 63.6% retention, followed by Yangon (8 accepted, 62.5% retention) and Thailand (8 accepted, 62.5% retention).</p>
+
+          <ul class="stat-grid stat-grid--3">
+            <li class="stat-tile stat-tile--accepted">
+              <span class="stat-value">11</span>
+              <span class="stat-label">Sagaing (Top Accepted)</span>
+              <span class="stat-sub">34 applicants &middot; 7 complete (63.6%)</span>
+            </li>
+            <li class="stat-tile stat-tile--completed">
+              <span class="stat-value">8</span>
+              <span class="stat-label">Yangon</span>
+              <span class="stat-sub">38 applicants &middot; 5 complete (62.5%)</span>
+            </li>
+            <li class="stat-tile stat-tile--balance">
+              <span class="stat-value">8</span>
+              <span class="stat-label">Thailand (Mae Sot &amp; Others)</span>
+              <span class="stat-sub">21 applicants &middot; 5 complete (62.5%)</span>
+            </li>
+          </ul>
+
+          <figure class="chart-figure">
+            <div class="chart-box chart-box--wide" style="height: 540px;"><canvas id="regional-impact-bars"></canvas></div>
+            <figcaption>Regions with accepted participants, ranked highest to lowest (Total across all regions: 199 Applicants &rarr; 52 Accepted &rarr; 35 Complete).</figcaption>
+          </figure>
+          <p class="report-note">Other regions with no accepted participants: Ayeyarwady (7 applicants), Bago (5 applicants), and Mon (0 applicants).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Background Education's Impact -->
+    <section class="report-section" id="education-impact" aria-labelledby="education-impact-title">
+      <div class="container report-container">
+        <div class="report-card">
+          <h2 id="education-impact-title">Background Education&rsquo;s Impact</h2>
+          <p class="report-lead">Grade 10 participants had the highest persistence rate (75.0%). Participants from alternative/non-formal education backgrounds also showed strong persistence (72.7%).</p>
+
+          <figure class="chart-figure">
+            <h3>Program progression by education level</h3>
+            <div class="chart-box chart-box--wide" style="height: 360px;"><canvas id="education-persistence-bars"></canvas></div>
+            <figcaption>Program progression by education level (Total: 199 Applicants &rarr; 52 Accepted &rarr; 35 Complete).</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- Drop-out reasons -->
     <!--
     <section class="report-section" id="dropout" aria-labelledby="dropout-title">
@@ -380,6 +461,230 @@
             </div>
           </div>
           <p class="report-note">Remaining funds will be used for the upcoming batches.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ECA Enjoyment & GED Exam Readiness -->
+    <section class="report-section" id="eca-readiness" aria-labelledby="eca-readiness-title">
+      <div class="container report-container">
+        <div class="report-card">
+          <h2 id="eca-readiness-title">ECA Enjoyment &amp; GED Exam Readiness Survey Result</h2>
+          <p class="report-lead">Survey responses from 30 students rated on a 1&ndash;5 scale.</p>
+
+          <div class="chart-grid chart-grid--2">
+            <figure class="chart-figure">
+              <h3>How much did they enjoy ECA?</h3>
+              <div class="chart-box chart-box--medium"><canvas id="eca-enjoyment-chart"></canvas></div>
+              <figcaption>1 = Not at all &middot; 5 = Very much (labels show score &amp; response count).</figcaption>
+            </figure>
+            <figure class="chart-figure">
+              <h3>How ready do you feel for the GED Exam?</h3>
+              <div class="chart-box chart-box--medium"><canvas id="ged-readiness-chart"></canvas></div>
+              <figcaption>1 = Not ready at all &middot; 5 = Very ready (30 responses per subject).</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thank You Teachers & TAs -->
+    <section class="report-section" id="teacher-ta-feedback" aria-labelledby="teacher-ta-feedback-title">
+      <div class="container report-container">
+        <div class="report-card">
+          <h2 id="teacher-ta-feedback-title">Thank You, Teachers &amp; TAs!</h2>
+          <p class="report-lead">Heartfelt appreciation and reflections shared by Sixth Batch students.</p>
+
+          <div class="report-subsection">
+            <h3>Notes to Our Teachers</h3>
+            <div class="feedback-grid">
+              <article class="teacher-card teacher-card--gold">
+                <div class="teacher-head teacher-head--stack">
+                  <h4>To Sayarma &middot; Full of Energy</h4>
+                  <span class="teacher-tag">Energetic &middot; Punctual</span>
+                </div>
+                <ul class="quote-list">
+                  <li>&ldquo;She&rsquo;s my favorite teacher throughout this course. She sounds chilling and serious simultaneously. She always motivates us and understands every aspect. I always gained positive energy every time she gives a motivational speech.&rdquo;</li>
+                  <li>&ldquo;Her enthusiasm on the subject and teaching.&rdquo;</li>
+                  <li class="quote-mm" lang="my">&ldquo;ဆရာမရဲ့ အချိန်စီမံခန့်ခွဲတဲ့ ပုံစံကိုသဘောကျပါတယ် — အရမ်းနဲ့ အချိန်တိကျသော ဆရာမတစ်ဦးဖြစ်တယ်။&rdquo;</li>
+                  <li class="quote-mm" lang="my">&ldquo;သေချာလေးအသေးစိတ်နဲ့ Background Knowledge တွေကိုပါ သေချာလေးရှင်းပြတာလေး အကြိုက်ဆုံးပါပဲချယ်။ မေးခွန်းတွေ ခဏခဏ လေ့ကျင့်ပေးတာ။&rdquo;</li>
+                </ul>
+              </article>
+
+              <article class="teacher-card teacher-card--sky">
+                <div class="teacher-head teacher-head--stack">
+                  <h4>To Sayarma &middot; Calm &amp; Dedicated</h4>
+                  <span class="teacher-tag">Patient &middot; Systematic</span>
+                </div>
+                <ul class="quote-list">
+                  <li>&ldquo;Teacher explains things clearly and makes them easy to understand. Doing exercises together in class is also really great. Doing lots of practice questions and tests on my own helps me understand better, and I feel like my reading has improved a little bit too.&rdquo;</li>
+                  <li>&ldquo;She goes with chill vibes along the class time &mdash; a calm teacher who always forgives and never scolds us.&rdquo;</li>
+                  <li class="quote-mm" lang="my">&ldquo;တီချယ်က စာရှင်းပြတဲ့အခါမှာ အရမ်းစိတ်ရှည်တဲ့သူတစ်ယောက် ဖြစ်တယ်။ စနစ်လည်း ကျတယ်။&rdquo;</li>
+                  <li class="quote-mm" lang="my">&ldquo;သေချာလေး အသေးစိတ် ရှင်းပြပေးတတ်တာနဲ့ စာပိုဒ်တွေ ဖတ်တာပဲဖြစ်စေ သေချာလေးဆွေးနွေးပြီး အတန်းထဲကသူတွေကိုလဲ အမြင်တွေ ပြန်မေးပေးတာပါ။&rdquo;</li>
+                </ul>
+              </article>
+
+              <article class="teacher-card teacher-card--green">
+                <div class="teacher-head teacher-head--stack">
+                  <h4>To Sayar &middot; Humour in Serious Teaching</h4>
+                  <span class="teacher-tag">Wise &middot; Engaging</span>
+                </div>
+                <ul class="quote-list">
+                  <li>&ldquo;Sayar&rsquo;s a wise man, great teacher, and humorous as well. He always keeps the class atmosphere interesting &mdash; his refreshing jokes boost us to be more focused and confident.&rdquo;</li>
+                  <li>&ldquo;Science is really interesting to listen to, even though I don&rsquo;t really like that subject. Showing relevant YouTube videos alongside the book makes it much easier to understand and remember.&rdquo;</li>
+                  <li class="quote-mm" lang="my">&ldquo;ကလေးတွေအပေါ် အများကြီး နားလည်မှုပေးတယ်။ စာသင်နေတဲ့အချိန်မှာ ၅ မိနစ်လောက် break time ပေးတာကလည်း ကိုယ့်အတွက် ပိုပြီး လန်းဆန်းတက်ကြွစေတယ်။&rdquo;</li>
+                </ul>
+              </article>
+
+              <article class="teacher-card teacher-card--purple">
+                <div class="teacher-head teacher-head--stack">
+                  <h4>To Sayar &middot; Learn Together</h4>
+                  <span class="teacher-tag">Teamwork &middot; Diverse Methods</span>
+                </div>
+                <ul class="quote-list">
+                  <li>&ldquo;One thing I like most about his teaching is he always prepares different teaching methods &mdash; creating breakout rooms for group sharing, and preparing PowerPoint slides by explaining and reading together.&rdquo;</li>
+                  <li>&ldquo;The teacher explains the lessons in a way that is easy to understand.&rdquo;</li>
+                  <li class="quote-mm" lang="my">&ldquo;အခန်းထဲမှာ စာဖတ်ပြီး group work နဲ့ ဆွေးနွေးပြီး ပြန်လည်တင်ပြခိုင်းတဲ့ နည်းလမ်းလေးကို အရမ်းသဘောကျပါတယ်။ သင်ခန်းစာတွေကို ပိုပြီးမှတ်မိစေသလို ကိုယ်တိုင်လည်း စာပိုဖတ်ဖြစ်စေပါတယ်။&rdquo;</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <div class="report-subsection">
+            <h3>Our Teaching Assistants&rsquo; Five Key Strengths from Students&rsquo; feedbacks</h3>
+            <div class="feedback-grid">
+              <article class="teacher-card teacher-card--navy">
+                <div class="teacher-head">
+                  <h4>TA Air</h4>
+                  <span class="teacher-tag">5 Key Strengths</span>
+                </div>
+                <ol class="ta-strengths">
+                  <li><strong>Clear and Patient Explanations</strong>Explains lessons, texts, and questions thoroughly and patiently, helping students understand difficult topics.</li>
+                  <li><strong>Friendly and Approachable Attitude</strong>Creates a welcoming and supportive environment where students ask questions without hesitation.</li>
+                  <li><strong>Academic Support and Revision</strong>Conducts helpful revision sessions and provides extra learning resources, including YouTube videos and study materials.</li>
+                  <li><strong>Student Engagement and Motivation</strong>Encourages active participation in group activities and motivates students during class discussions.</li>
+                  <li><strong>Practical Guidance and Personal Support</strong>Shares personal GED study and writing strategies, and assists with attendance, Moodle, test questions, and teacher communication.</li>
+                </ol>
+              </article>
+
+              <article class="teacher-card teacher-card--rose">
+                <div class="teacher-head">
+                  <h4>Social Studies TA</h4>
+                  <span class="teacher-tag">5 Key Strengths</span>
+                </div>
+                <ol class="ta-strengths">
+                  <li><strong>Clear and Helpful Explanations</strong>Explains texts and lessons clearly and carefully (e.g., in Writing Club) and breaks down difficult ideas.</li>
+                  <li><strong>Attentive and Supportive</strong>Listens to students, values their opinions, and helps with attendance and day-to-day questions.</li>
+                  <li><strong>Patient and Approachable</strong>Always available for study concerns and creates a friendly, comfortable space to talk about learning.</li>
+                  <li><strong>Motivating and Engaging</strong>Brings interesting topics to keep class discussions lively and encourages students to participate.</li>
+                  <li><strong>Additional Learning Support and Guidance</strong>Conducts revision lectures, shares helpful websites and Telegram channels, and serves as a reliable guide and role model.</li>
+                </ol>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Message of Gratitude -->
+    <section class="report-section pb-5" id="message-of-gratitude" aria-labelledby="message-of-gratitude-title">
+      <div class="container report-container">
+        <div class="report-card">
+          <h2 id="message-of-gratitude-title">Message of Gratitude</h2>
+          <p class="report-lead">Words of thanks from Sixth Batch students to Thingaha supporters, iSTAR Education organizers, and GED teachers.</p>
+
+          <div class="gratitude-tabs" role="group" aria-label="Filter gratitude messages">
+            <button type="button" class="gratitude-tab is-active" data-gratitude-filter="thingaha" aria-pressed="true">Thingaha &amp; Supporters (6)</button>
+            <button type="button" class="gratitude-tab" data-gratitude-filter="istar" aria-pressed="false">iSTAR &amp; Organizers (5)</button>
+            <button type="button" class="gratitude-tab" data-gratitude-filter="teachers" aria-pressed="false">GED Teachers (6)</button>
+          </div>
+
+          <div class="gratitude-masonry" id="gratitude-list">
+            <figure class="gratitude-note gratitude-note--featured" data-gratitude-group="thingaha">
+              <blockquote><p>Thank you so much for supporting me so that I could attend this class, which would have cost a lot of money elsewhere. I will work hard to apply what I have learned here to serve the public and become a better person who positively impacts my community. I am also deeply pleased and honored to have met you all.</p></blockquote>
+              <figcaption class="gratitude-meta">Sixth Batch Student <span>To Thingaha &amp; Supporters</span></figcaption>
+            </figure>
+
+            <figure class="gratitude-note" data-gratitude-group="thingaha" lang="my">
+              <blockquote><p>ပညာရေးမှာငွေကြေးက မရှိမဖြစ်အရာတစ်ခုဖြစ်ပြီးတော့ ဒါကြောင့်ပဲ ကျောင်းသားတော်တော်များများ ပညာသင်ခွင့်ဆုံးရှုံးကြနေရပါတယ်။ အခုလိုမျိုး ကူညီထောက်ပံ့ပေးတဲ့အတွက် သမီးတို့ရဲ့ ကျောင်းသားတွေအတွက် ဆက်လက် အိမ်မက်ကို ရှင်သန်ခွင့် ပေးလိုက်တာဖြစ်ပါတယ်။ လုပ်ပေးချင်စိတ်ကြောင့် လုပ်ပေးလိုက်ပေမဲ့ သမီးတို့ ကျောင်းသားတွေအတွက် impact က တော်တော်ကြီးမားပါတယ်။ အဲ့ဒီအတွက် အခုလို ကူညီထောက်ပံ့ပေးလို့ ကျေးဇူးတင်ပါတယ် ဆိုတာထက် အများကြီးပိုပါတယ်။</p></blockquote>
+              <figcaption class="gratitude-meta">Sixth Batch Student <span>To Thingaha &amp; Supporters</span></figcaption>
+            </figure>
+
+            <figure class="gratitude-note" data-gratitude-group="thingaha">
+              <blockquote><p>Thank you so much for giving us a chance to study out of your own pockets. It is my no mean cheap or easy but thank to your generosity, I have more confident walking on my own.</p></blockquote>
+              <figcaption class="gratitude-meta">Sixth Batch Student <span>To Thingaha &amp; Supporters</span></figcaption>
+            </figure>
+
+            <figure class="gratitude-note" data-gratitude-group="thingaha" lang="my">
+              <blockquote><p>ပထမဦးစွာအနေနဲ့ ယခုလို GED အတန်းတက်နိုင်အောင် ကူညီစီစဉ်ပေးတဲ့ အတွက် ကျေးဇူးတင်ပါတယ်။ ဒီ program တက်ရောက်ရတဲ့ အတွက် ကိုယ့်ရဲ့ အိမ်မက်နောက်တစ်ဆင့် ထပ်တက်ဖို့အတွက် အခွင့်အရေးတစ်ခုရသွားတယ်။ အရင်က အကြောင်းအမျိုးမျိုးကြောင့် ကိုယ့်မှာ ပညာဆက်လက်သင်ယူဖို့ အခက်အခဲတွေ ရှိခဲ့ပေမဲ့ Thingaha ရဲ့ ပံ့ပိုးကူညီမှုကြောင့် အခုလို ပြန်လည်ကြိုးစားခွင့်ရခဲ့တာ ဖြစ်ပါတယ်။</p></blockquote>
+              <figcaption class="gratitude-meta">Sixth Batch Student <span>To Thingaha &amp; Supporters</span></figcaption>
+            </figure>
+
+            <figure class="gratitude-note" data-gratitude-group="thingaha" lang="my">
+              <blockquote><p>Thingaha ဘက်ကနေ သေချာလေး Support ပေးခဲ့လို့လဲ ဒီ Program ကို ပါဝင်ဖြစ်ခဲ့တာပါ။ နောက်ပြီး Free GED Program ဆိုတာထက် New Skill တွေကိုပါ သေချာလေး လေ့လာခွင့်ရခဲ့ပါတယ်ရှင့်။</p></blockquote>
+              <figcaption class="gratitude-meta">Sixth Batch Student <span>To Thingaha &amp; Supporters</span></figcaption>
+            </figure>
+
+            <figure class="gratitude-note" data-gratitude-group="thingaha" lang="my">
+              <blockquote><p>ကိုယ့်ရဲ့ပညာရေးကိုရှေ့ဆက်ချင်ပေမဲ့ လေ့လာဖို့အတွက် ကျောင်းတက်ဖို့အတွက်ပိုက်ဆံမတက်နိုင်တဲ့အချိန်မှာ ဒီသင်တန်းကိုတက်ခွင့်ရလိုက်တာက တကယ်အထောက်အကူဖြစ်ခဲ့ပါတယ်။</p></blockquote>
+              <figcaption class="gratitude-meta">Sixth Batch Student <span>To Thingaha &amp; Supporters</span></figcaption>
+            </figure>
+
+            <figure class="gratitude-note gratitude-note--featured is-hidden" data-gratitude-group="istar">
+              <blockquote><p>Even though I STAR is an online school, we have never felt that we were left on our own. The team always makes time for us, listens to our needs, organizes opportunities for us to learn and grow, and pays attention to each student&rsquo;s progress.</p></blockquote>
+              <figcaption class="gratitude-meta">Sixth Batch Student <span>To iSTAR &amp; Organizers</span></figcaption>
+            </figure>
+
+            <figure class="gratitude-note is-hidden" data-gratitude-group="istar">
+              <blockquote><p>My special thanks go to Teacher Myo, the organizers, and everyone behind the scenes who have devoted their valuable time and energy to making our GED journey meaningful.</p></blockquote>
+              <figcaption class="gratitude-meta">Sixth Batch Student <span>To iSTAR &amp; Organizers</span></figcaption>
+            </figure>
+
+            <figure class="gratitude-note is-hidden" data-gratitude-group="istar" lang="my">
+              <blockquote><p>ဒီ GED program တစ်ခုလုံးကို အစအဆုံး အဆင်ပြေချောမွေ့အောင် စနစ်တကျ စီစဉ်ဆောင်ရွက်ပေးခဲ့တဲ့ iSTAR Education အဖွဲ့သားများအားလုံးကို ကျေးဇူးတင်ပါတယ်။ သင်ကြားရေးပိုင်းသာမက ကျောင်းသားတွေ လိုအပ်သမျှကို အမြဲတမ်း ဂရုတစိုက် ကူညီပံ့ပိုးပေးခဲ့တယ်။ အဲ့ဒီအပြင် ကျောင်းစာတစ်ခုတည်းသင်တာမျိုး မဟုတ်ဘဲနဲ့ တကယ်မြေပြင်ကျောင်းမှာ ကျောင်းတက်နေရသလို လိုအပ်ရင်လိုအပ်သလို Events တွေစီစဉ်ပေးတယ်။ အခုလို ကောင်းမွန်တဲ့ သင်ယူမှုပတ်ဝန်းကျင်တစ်ခု ဖန်တီးပေးတဲ့အတွက် ကျေးဇူးအများကြီးတင်ပါတယ်။</p></blockquote>
+              <figcaption class="gratitude-meta">Sixth Batch Student <span>To iSTAR &amp; Organizers</span></figcaption>
+            </figure>
+
+            <figure class="gratitude-note is-hidden" data-gratitude-group="istar" lang="my">
+              <blockquote><p>ခုလိုမျိုး အစီအစဉ်ကို စီစဉ်ပေးခဲ့ပြီး လူငယ်တွေအတွက် အခွင့်အလမ်းတစ်ခုကို ဖန်တီးပေးတဲ့အတွက် iSTAR Education အဖွဲ့ကို လှိုက်လှိုက်လှဲလှဲ ကျေးဇူးတင်ပါတယ်။ ဒီခရီးစဉ်တစ်လျှောက် အချိန်တွေ၊ ကြိုးစားအားထုတ်မှုတွေနဲ့ ပံ့ပိုးကူညီမှုတွေအတွက် အမှန်တကယ် ကျေးဇူးတင်ပါတယ်။</p></blockquote>
+              <figcaption class="gratitude-meta">Sixth Batch Student <span>To iSTAR &amp; Organizers</span></figcaption>
+            </figure>
+
+            <figure class="gratitude-note is-hidden" data-gratitude-group="istar" lang="my">
+              <blockquote><p>ပင်ပန်းနေကြပေမယ့် လိုအပ်တဲ့ကလေးတွေ ထိုက်တန်တဲ့ကလေးတွေကို မွေးထုတ်ပေးနေတာမို့ လိုချင်တဲ့အရာများသာရရှိကြပါစေ။ ဒီ program အတွက်ကျေးဇူးအများကြီး တင်ပါတယ်ရှင့် ခြေတစ်လှမ်းစနိုင်ဖို့အကူညီအများကြီး ရပါတယ် နောင်လည်း ရှိနိုင်မယ်လို့ မျှော်လင့်ပါတယ်။</p></blockquote>
+              <figcaption class="gratitude-meta">Sixth Batch Student <span>To iSTAR &amp; Organizers</span></figcaption>
+            </figure>
+
+            <figure class="gratitude-note gratitude-note--featured is-hidden" data-gratitude-group="teachers">
+              <blockquote><p>I would like to express my deepest gratitude to all the teachers who have been guiding and teaching us. I know that each of you has your own responsibilities and busy schedules, yet you still make time for us with such kindness and dedication.</p></blockquote>
+              <figcaption class="gratitude-meta">Sixth Batch Student <span>To GED Teachers</span></figcaption>
+            </figure>
+
+            <figure class="gratitude-note is-hidden" data-gratitude-group="teachers" lang="my">
+              <blockquote><p>ဒီစာသင်ကာလအတွင်းမှာ စေတနာအပြည့်နဲ့စိတ်ရှည်ရှည် သင်ကြားပေးကြလို့ ရင်ထဲကနေ အမှန်တကယ် ကျေးဇူးတင်မိပါတယ်။ နားမလည်တဲ့မေးခွန်းတွေကိုလဲ နားလည်အောင်ရှင်းပြပေးပီး အခက်အခဲရှိတဲ့ အချိန်မှာလဲ နားလည်ပေးခဲ့လို့ ကျေးဇူးတင်ပါတယ်။ ဆရာ/မတို့ သင်ပြပေးထားတဲ့အရာတွေနဲ့ မိမိ ရည်မှန်းချက်ကို ဆက်လက်အကောင်အထည်ဖော်သွားပီး တစ်ခြားသူတွေကို ပြန်ပီးအကျိုးပြုနိုင်အောင်အကောင်းဆုံးကြိုးစားသွားပါ့မယ်။</p></blockquote>
+              <figcaption class="gratitude-meta">Sixth Batch Student <span>To GED Teachers</span></figcaption>
+            </figure>
+
+            <figure class="gratitude-note is-hidden" data-gratitude-group="teachers">
+              <blockquote><p>I would like to thank our teachers. Sayr Khaing Lynn, Sayr Luca, Tr Clary and Tr Zin Mar. They are the exemplary person whom I met and learned from. They have gave us so special, as much as they can, they effort and they do. Their ideas and ways of thinking are things that I learn from and reflect on.</p></blockquote>
+              <figcaption class="gratitude-meta">Sixth Batch Student <span>To GED Teachers</span></figcaption>
+            </figure>
+
+            <figure class="gratitude-note is-hidden" data-gratitude-group="teachers" lang="my">
+              <blockquote><p>program ဖြစ်မြောက်အောင် ကူညီပေးနေကြလို့ ကျေးဇူးအများကြီး တင်ပါတယ်။ မလွယ်ကူတာသိပေမယ့်မညီးမညူပဲ လိုအပ်တာ သေချာလုပ်ပေးနေကြတာမို့ ပင်ပန်းကြမှာသိပါတယ်။ ဒီလိုလိုအပ်တဲ့သူတွေကို ကူညီတာကြောင့် ကောင်းမွန်တဲ့အရာတွေကိုသာ များများ ပိုင်ဆိုင်နိုင်ကြပါစေ။</p></blockquote>
+              <figcaption class="gratitude-meta">Sixth Batch Student <span>To GED Teachers</span></figcaption>
+            </figure>
+
+            <figure class="gratitude-note is-hidden" data-gratitude-group="teachers">
+              <blockquote><p>Thank you so much to all of the teachers for teaching and guiding us. I learned a lot during this six months&rsquo; time and I&rsquo;m pretty sure other students would feel the same too. Besides teaching academic subjects, you also gave us advice for our life ahead. Thank you so much.</p></blockquote>
+              <figcaption class="gratitude-meta">Sixth Batch Student <span>To GED Teachers</span></figcaption>
+            </figure>
+
+            <figure class="gratitude-note is-hidden" data-gratitude-group="teachers" lang="my">
+              <blockquote><p>GED ဆရာ၊ ဆရာမများအားလုံးကို အထူးပဲ ကျေးဇူးတင်ပါတယ်။ သင်ခန်းစာတွေ ခက်ခဲတဲ့အခါတိုင်း/ နားမလည်တာမျိုးတွေရှိရင်လည်း စိတ်ရှည်လက်ရှည်နဲ့ နားလည်လွယ်အောင် ရှင်းပြပေးခဲ့သလို ကျောင်းသားတွေရဲ့ အခြေအနေနဲ့ အာရုံစူးစိုက်နိုင်စွမ်းကို နားလည်ပြီး စနစ်တကျ သင်ကြားပေးခဲ့တဲ့အတွက် စာတွေကို ပိုပြီးမှတ်မိစေခဲ့ပါတယ်။ အတန်းတွင်း ဆွေးနွေးမှုတွေနဲ့ လေ့ကျင့်ခန်းတွေကတစ်ဆင့် ကိုယ့်ကိုယ်ကိုယ် ယုံကြည်မှုပိုရှိလာအောင် လမ်းညွှန်ပေးခဲ့တဲ့အတွက် ကျေးဇူးအများကြီးတင်ပါတယ်။</p></blockquote>
+              <figcaption class="gratitude-meta">Sixth Batch Student <span>To GED Teachers</span></figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -532,6 +837,81 @@
         showLegend: false
       });
 
+      C.groupedBars('gender-retention-bars', {
+        title: 'Program progression pipeline by gender',
+        labels: ['Applicants (199)', 'Accepted (52)', 'Complete (35)'],
+        max: 160,
+        datasets: [
+          { label: 'Female', data: [137, 33, 22], color: P.female },
+          { label: 'Male', data: [62, 19, 13], color: P.male }
+        ]
+      });
+
+      var genderCompletion = {
+        title: 'Overall program completion',
+        labels: ['Complete', 'Drop out'],
+        data: [35, 17],
+        colors: [P.sky, '#b8f16c'],
+        showLegend: false,
+        showValues: true
+      };
+      C.share('gender-completion-donut', genderCompletion);
+      C.legend('gender-completion-legend', genderCompletion);
+
+      C.groupedBars('age-persistence-bars', {
+        title: 'Program progression by age bracket',
+        labels: ['Under 18 (< 18)', '18 – 20 Years', '21 – 24 Years', '25+ Years'],
+        max: 105,
+        datasets: [
+          { label: 'Applicants (Total: 199)', data: [48, 90, 47, 14], color: P.blue },
+          { label: 'Accepted (Total: 52)', data: [13, 23, 15, 1], color: P.green },
+          { label: 'Complete (Total: 35)', data: [10, 17, 8, 0], color: P.purple }
+        ]
+      });
+
+      C.groupedBars('regional-impact-bars', {
+        title: 'Program progression pipeline by region or location',
+        horizontal: true,
+        hideZero: true,
+        labels: [
+          'Sagaing',
+          'Yangon',
+          'Thailand (Mae Sot & Others)',
+          'Shan',
+          'Other Regions / Non-local',
+          'Kayah',
+          'Magway',
+          'Kayin',
+          'Mandalay',
+          'Chin',
+          'Kachin'
+        ],
+        max: 42,
+        datasets: [
+          { label: 'Applicants (Total: 199)', data: [34, 38, 21, 15, 12, 24, 11, 10, 16, 2, 4], color: P.orange },
+          { label: 'Accepted (Total: 52)', data: [11, 8, 8, 6, 4, 4, 3, 3, 2, 2, 1], color: P.sky },
+          { label: 'Complete (Total: 35)', data: [7, 5, 5, 4, 3, 1, 3, 3, 2, 2, 0], color: P.red }
+        ]
+      });
+
+      C.groupedBars('education-persistence-bars', {
+        title: 'Program progression by education level',
+        labels: [
+          'Pass 10th Grade',
+          'Pass 9th Grade',
+          'Pass 8th Grade',
+          'Pass 7th Grade',
+          ['Higher Ed /', 'Diploma / Degree'],
+          ['Other / Alternative /', 'Non-formal']
+        ],
+        max: 95,
+        datasets: [
+          { label: 'Applicants (Total: 199)', data: [81, 42, 14, 12, 20, 30], color: P.gold },
+          { label: 'Accepted (Total: 52)', data: [16, 15, 3, 2, 5, 11], color: '#26a69a' },
+          { label: 'Complete (Total: 35)', data: [12, 10, 1, 1, 3, 8], color: P.navy }
+        ]
+      });
+
       C.bars('dropout-chart', {
         title: 'Reasons for leaving',
         labels: ['Family financial problems', 'Family problem', 'Internet problem', 'Japanese training', 'No response'],
@@ -550,6 +930,59 @@
           { label: 'Teacher honorarium', amount: 11200000, color: P.green },
           { label: 'READY TEST stipend', amount: 4000000, color: P.orange }
         ]
+      });
+
+      C.bars('eca-enjoyment-chart', {
+        title: 'How much did students enjoy ECA activities',
+        labels: [
+          'Revision Sessions',
+          'AI & You Seminar',
+          'University Pathways',
+          'Debate',
+          'Reading Club',
+          'Talent Show'
+        ],
+        data: [4.7, 4.5, 4.5, 4.4, 4.4, 4.2],
+        counts: [
+          '23 responses · 7 skipped',
+          '28 responses · 2 skipped',
+          '28 responses · 2 skipped',
+          '30 responses',
+          '22 responses · 8 skipped',
+          '30 responses'
+        ],
+        valueLabels: [
+          '4.7/5 (23)',
+          '4.5/5 (28)',
+          '4.5/5 (28)',
+          '4.4/5 (30)',
+          '4.4/5 (22)',
+          '4.2/5 (30)'
+        ],
+        showValues: true,
+        rightPadding: 84,
+        tooltipSuffix: '/5',
+        seriesLabel: 'Rating',
+        colors: [P.gold, P.blue, P.blue, P.sky, P.sky, '#7fb3e8'],
+        max: 5,
+        step: 1,
+        valueAxisLabel: 'Average rating (out of 5)'
+      });
+
+      C.bars('ged-readiness-chart', {
+        title: 'How ready students feel for the GED Exam',
+        labels: ['Math', 'Science', 'Social Studies', 'RLA'],
+        data: [3.3, 3.1, 2.8, 2.6],
+        counts: ['30 responses', '30 responses', '30 responses', '30 responses'],
+        valueLabels: ['3.3/5 (30)', '3.1/5 (30)', '2.8/5 (30)', '2.6/5 (30)'],
+        showValues: true,
+        rightPadding: 84,
+        tooltipSuffix: '/5',
+        seriesLabel: 'Readiness',
+        colors: ['#26a69a', P.green, P.orange, P.red],
+        max: 5,
+        step: 1,
+        valueAxisLabel: 'Average readiness (out of 5)'
       });
 
       var satisfaction = {
@@ -582,6 +1015,24 @@
       };
       C.bars('difficulties-chart', difficulties);
       C.legend('difficulties-legend', difficulties);
+
+      // Message of Gratitude category filter tabs
+      var tabBtns = document.querySelectorAll('[data-gratitude-filter]');
+      var notes = document.querySelectorAll('[data-gratitude-group]');
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-gratitude-filter');
+          tabBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          notes.forEach(function (note) {
+            var show = note.getAttribute('data-gratitude-group') === filter;
+            note.classList.toggle('is-hidden', !show);
+          });
+        });
+      });
     });
   </script>
 </body>
